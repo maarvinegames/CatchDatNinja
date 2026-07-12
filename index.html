@@ -69,6 +69,8 @@
   }
   .btn .icon { font-size:16px; line-height:1; }
   .btn:active, .btn.pressed { transform:scale(0.93); background:#444; }
+  .ctrlRow { display:flex; flex-direction:row; align-items:center; gap:8px; }
+  .swipeLabel { font-size:11px; font-weight:700; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,0.35); width:78px; text-align:right; white-space:nowrap; }
 
   .overlay {
     position:absolute; inset:0; background:rgba(20,40,60,0.9);
@@ -88,7 +90,7 @@
   .primaryBtn:active { transform:scale(0.96); }
   .howto { margin-top:20px; font-size:12px; color:rgba(255,255,255,0.55); max-width:280px; line-height:1.6; }
   .legendRow { display:flex; align-items:center; gap:10px; font-size:13px; color:rgba(255,255,255,0.9); margin:4px 0; font-weight:600;}
-  .legendRow span.k { display:inline-block; width:66px; text-align:right; color:#fff; font-weight:800;}
+  .legendRow span.k { display:inline-block; width:130px; text-align:right; color:#fff; font-weight:800;}
 </style>
 </head>
 <body>
@@ -120,20 +122,20 @@
   <div id="popText"></div>
 
   <div id="controls">
-    <button class="btn" data-action="duck"><span class="icon">⬇</span>DUCK</button>
-    <button class="btn" data-action="jump"><span class="icon">⬆</span>JUMP</button>
-    <button class="btn" data-action="gain"><span class="icon">🏃</span>GAIN</button>
+    <div class="ctrlRow"><span class="swipeLabel">⬇️ Swipe Down</span><button class="btn" data-action="duck"><span class="icon">⬇</span>DUCK</button></div>
+    <div class="ctrlRow"><span class="swipeLabel">⬆️ Swipe Up</span><button class="btn" data-action="jump"><span class="icon">⬆</span>JUMP</button></div>
+    <div class="ctrlRow"><span class="swipeLabel">➡️ Swipe Right</span><button class="btn" data-action="gain"><span class="icon">🏃</span>GAIN</button></div>
   </div>
 
   <div class="overlay" id="startScreen">
     <div class="title">CATCH THAT 🥷</div>
     <div class="subtitle">Don't let that 🥷 get away</div>
-    <div class="legendRow"><span class="k">JUMP</span> clear low obstacles</div>
-    <div class="legendRow"><span class="k">DUCK</span> clear overhead obstacles</div>
-    <div class="legendRow"><span class="k">GAIN</span> sprint closer to them</div>
+    <div class="legendRow"><span class="k">⬆️ Swipe Up</span> clear low obstacles</div>
+    <div class="legendRow"><span class="k">⬇️ Swipe Down</span> clear overhead obstacles</div>
+    <div class="legendRow"><span class="k">➡️ Swipe Right</span> sprint closer to them</div>
     <div class="legendRow"><span class="k">❤️❤️❤️</span> 3 hearts — hits cost one</div>
     <button class="primaryBtn" id="startBtn">START CHASE</button>
-    <div class="howto">You're running left to right. Swipe up to jump, swipe down to duck, swipe right to gain — or use the buttons. Hit an obstacle and they pull ahead.</div>
+    <div class="howto">You're running left to right. Swipe up to jump, swipe down to duck, swipe right to gain — or use the on-screen buttons. Hit an obstacle and they pull ahead.</div>
   </div>
 
   <div class="overlay hidden" id="overScreen">
